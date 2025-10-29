@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolbox (Menü-Version)</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body data-theme="light">
+    
+    <button id="menu-toggle" class="menu-icon">☰</button>
+
+    <nav id="sidebar-menu">
+        <button data-target="home-section">📊 Dashboard</button>
+        <button data-target="timing-section">⏱ Zeitmessung</button> 
+        <button data-target="notes-section">📓 Notizen</button>
+        <button data-target="todo-section">✅ To-Do</button>
+        <button data-target="training-section">💪 Training Log</button>
+        <button data-target="weight-tracker-section">📈 Tracker</button>
+        <button data-target="settings-section">🔧 Einstellungen</button>
+    </nav>
+    
+    <main id="content-container">
+        
+        <section id="home-section" class="app-section active-section">
+            <h2>📊 Dashboard</h2>
+            
+            <div id="dashboard-widgets">
+                </div>
+        </section>
+
+        <section id="timing-section" class="app-section">
+            <div class="card-container timer-style">
+                <h2>⏱ Zeitmessung</h2>
+                
+                <div class="sub-nav">
+                    <button class="tab-btn active" data-tab="countdown">Timer</button>
+                    <button class="tab-btn" data-tab="stopwatch">Stoppuhr</button>
+                </div>
+                
+                <div id="countdown-tab" class="tab-content active">
+                    <div class="time-picker-rolls">
+                        <div class="time-input-group">
+                            <input type="number" id="hours-input" value="0" min="0" max="23">
+                            <label>Hours</label>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="minutes-input" value="25" min="0" max="59">
+                            <label>Min</label>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="seconds-input" value="0" min="0" max="59">
+                            <label>Sec</label>
+                        </div>
+                    </div>
+                    
+                    <h1 id="countdown-display">25:00</h1>
+                    
+                    <div class="controls timer-controls-layout">
+                        <button id="countdown-reset-btn" class="secondary-btn">Cancel</button>
+                        <button id="countdown-start-btn" data-running="false">Start</button>
+                    </div>
+                </div>
+
+                <div id="stopwatch-tab" class="tab-content">
+                    <h1 id="timer-display">00:00:00</h1>
+                    <div class="controls">
+                        <button id="start-btn">Start</button>
+                        <button id="stop-btn">Stop</button>
+                        <button id="reset-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="notes-section" class="app-section">
+            <div class="card-container">
+                <h2>📓 Notizen</h2>
+                <div class="controls note-controls">
+                    <button id="new-note-btn">Neue Notiz</button>
+                    <button id="delete-note-btn">Aktuelle löschen</button>
+                </div>
+                
+                <div id="note-list-container"></div>
+                
+                <input type="text" id="current-note-title" value="Neue Notiz" placeholder="Titel der Notiz">
+                <textarea id="note-input" placeholder="Hier Notizen eintragen..."></textarea>
+                
+                <div class="controls">
+                    <button id="save-note-btn">Speichern</button>
+                </div>
+                <p class="note-status" id="note-status"></p>
+            </div>
+        </section>
+
+        <section id="todo-section" class="app-section">
+            <div class="card-container">
+                <h2>✅ To-Do-Liste</h2>
+                <div class="input-group todo-input-group">
+                    <input type="text" id="todo-input-field" placeholder="Neue Aufgabe eintragen..." class="text-input-style">
+                    <button id="add-todo-btn" class="control-button-style">Add</button>
+                </div>
+                <ul id="todo-list">
+                    </ul>
+            </div>
+        </section>
+
+        <section id="training-section" class="app-section">
+            <div class="card-container">
+                <h2>💪 Trainings Log</h2>
+                
+                <div id="current-session-header">
+                    <h3 id="current-session-title">Kein Workout aktiv</h3>
+                    <button id="complete-workout-btn" class="control-button-style secondary-btn-flat" disabled>Workout Abschließen</button>
+                </div>
+
+                <input type="text" id="workout-type-input" placeholder="Workout-Typ (z.B. Push, Pull)" class="text-input-style wide-input">
+                <input type="text" id="exercise-input" placeholder="Übung (z.B. Bankdrücken)" class="text-input-style wide-input">
+                
+                <div class="input-group training-input-group">
+                    <input type="number" id="log-weight-input" placeholder="kg" min="1" class="small-input">
+                    <input type="number" id="log-sets-input" placeholder="Sets" min="1" class="small-input" value="1">
+                    <input type="number" id="log-reps-input" placeholder="Reps" min="1" class="small-input">
+                    <button id="log-set-btn" class="control-button-style primary-btn-flat">Log Set</button> 
+                </div>
+                
+                <div id="current-session-display">
+                    </div>
+
+                <div id="workout-log-display">
+                    </div>
+            </div>
+        </section>
+
+        <section id="weight-tracker-section" class="app-section">
+            <div class="card-container">
+                <h2>📈 Gewichtstracker</h2>
+                
+                <div class="input-group">
+                    <input type="number" id="weight-input" min="30" max="300" placeholder="z.B. 75.5">
+                    <label>kg</label>
+                    <button id="add-weight-btn">Eintragen</button>
+                </div>
+                <p id="weight-status"></p>
+
+                <div class="graph-container">
+                    <h3>Monatsübersicht (kg)</h3>
+                    <canvas id="weight-chart"></canvas>
+                </div>
+
+                <div id="weight-history">
+                    <h3>Verlauf</h3>
+                    <ul id="weight-list">
+                        </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="settings-section" class="app-section">
+            <div class="card-container">
+                <h2>🔧 Einstellungen</h2>
+                
+                <div class="setting-item">
+                    <span>Oberflächendesign ☀️</span>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <span>Gewichtsziel (kg)</span>
+                    <input type="number" id="weight-goal-input" placeholder="Zielgewicht" min="1" class="setting-input-field">
+                    <button id="save-weight-goal-btn" class="control-button-style primary-btn-flat small-btn-flat">Speichern</button>
+                </div>
+
+                <div class="setting-item">
+                    <span>Gewichtsdiagramm-Zeitraum</span>
+                    <select id="chart-period-select" class="setting-input-field">
+                        <option value="30">Letzte 30 Tage</option>
+                        <option value="90">Letzte 90 Tage</option>
+                        <option value="all">Alle Tage</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <span>Dashboard-Layout</span>
+                    <select id="dashboard-layout-select" class="setting-input-field">
+                        <option value="default">Standard (Alle anzeigen)</option>
+                        <option value="minimal">Minimal (Nur Tracker)</option>
+                        <option value="notes-only">Nur Notizen</option>
+                    </select>
+                </div>
+
+                <p id="theme-status">Aktuelles Thema: Hell</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script> 
+</body>
+</html>
